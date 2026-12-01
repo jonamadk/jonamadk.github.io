@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" fill="none" stroke="#176d77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A hand-drawn brain: cognition and learning. -->
+  <g transform="translate(30 24) rotate(-12 48 42)">
+    <path d="M47 15C36 3 21 10 20 22C5 22 0 40 10 49C1 61 11 78 24 76C27 89 43 90 48 79V17C52 4 70 8 73 21C88 18 99 34 90 47C103 58 92 79 78 76C74 90 56 91 48 79"/>
+    <path d="M23 24Q37 24 33 39M10 49Q27 42 29 58M24 76Q22 63 38 65M49 44Q36 43 39 54M73 21Q61 24 66 37M90 47Q72 41 71 56M78 76Q79 62 62 65M49 26Q58 31 55 40"/>
+  </g>
+  <!-- A glowing idea, with a few small sparks. -->
+  <g transform="translate(592 18) rotate(12 35 45)">
+    <path d="M20 57C18 45 5 41 8 25C11-2 54-2 59 24C63 40 49 46 47 57ZM20 64H47M24 71H43M29 77H38M28 56V36L20 29M39 56V36L47 29M28 37L34 32L39 37"/>
+    <path d="M34-13V-22M3-2L-4-9M-8 27H-18M67 0L75-8M76 28H86M72 54L80 60"/>
+  </g>
+  <!-- Connections between concepts and agents. -->
+  <g transform="translate(726 151)">
+    <path d="M0 35L35 0L72 31L38 69ZM35 0L38 69M0 35L72 31M72 31L111 0M72 31L112 67M38 69L112 67"/>
+    <g fill="#fcf1e6"><circle cy="35" r="6"/><circle cx="35" r="6"/><circle cx="72" cy="31" r="6"/><circle cx="38" cy="69" r="6"/><circle cx="111" r="6"/><circle cx="112" cy="67" r="6"/></g>
+  </g>
+  <!-- An open book, drawn loosely like a margin note. -->
+  <g transform="translate(441 254) rotate(-8 65 37)">
+    <path d="M2 3Q30-7 63 10Q96-7 126 3V65Q96 57 63 73Q30 57 2 65ZM63 10V73M-4 12V72Q30 64 63 80Q96 64 132 72V12"/>
+    <path d="M13 17Q35 12 51 21M13 29Q35 24 51 33M13 41Q35 36 51 45M76 21Q95 12 115 17M76 33Q95 24 115 29M76 45Q95 36 115 41"/>
+  </g>
+  <!-- Research notes and papers. -->
+  <g transform="translate(909 17) rotate(14 39 43)">
+    <path d="M5 10H58L76 28V100H5ZM58 10V28H76M-4 22H-11V110H61V104"/>
+    <path d="M18 43H61M18 53H52M18 64H60M18 75H42M18 85H55"/>
+  </g>
+  <g transform="translate(156 258) rotate(8 40 30)">
+    <path d="M0 10H53L68 25V83H0ZM53 10V25H68M11 37H54M11 47H43M11 57H53M11 67H34"/>
+    <path d="M8 2H63L77 17V75"/>
+  </g>
+  <!-- Small thought sparks in the spaces between sketches. -->
+  <path d="M332 29L336 40L347 44L336 48L332 59L328 48L317 44L328 40ZM645 283L649 294L660 298L649 302L645 313L641 302L630 298L641 294ZM1041 268L1044 276L1052 279L1044 282L1041 290L1038 282L1030 279L1038 276"/>
+  <path d="M408 103L413 110M428 96L430 104M72 215L78 222M87 204L90 213M886 294L892 300"/>
+  <path d="M246 28Q268 10 288 25M552 155Q579 143 594 158" stroke-dasharray="3 7"/>
+</svg>

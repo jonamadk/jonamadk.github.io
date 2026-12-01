@@ -48,3 +48,19 @@
     border-top: 1px solid var(--line);
   }
 }
+
+/* Faint margin-style sketches stay behind the profile content. */
+.profile { position: relative; isolation: isolate; }
+.profile::before {
+  content: "";
+  position: absolute;
+  inset: -35px -35px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/header-doodles.svg") center / 100% 100% no-repeat;
+  opacity: .11;
+}
+@media (max-width: 700px) {
+  .profile::before { inset: -15px -12px 0; opacity: .08; }
+}
+@media print { .profile::before { display: none; } }
