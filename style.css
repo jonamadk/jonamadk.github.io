@@ -58,9 +58,9 @@
   z-index: -1;
   pointer-events: none;
   background: url("assets/header-doodles.svg") center / 100% 100% no-repeat;
-  opacity: .11;
+  opacity: .05;
 }
 @media (max-width: 700px) {
-  .profile::before { inset: -15px -12px 0; opacity: .08; }
+  .profile::before { inset: -15px -12px 0; opacity: .035; }
 }
 @media print { .profile::before { display: none; } }
