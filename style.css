@@ -64,3 +64,26 @@
   .profile::before { inset: -15px -12px 0; opacity: .08; }
 }
 @media print { .profile::before { display: none; } }
+
+/* Match the portrait to the full height of the profile text. */
+.profile { align-items: stretch; }
+.portrait-frame { position: relative; flex: 0 0 184px; }
+.portrait-frame .portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 700px) {
+  .portrait-frame { flex-basis: 132px; }
+}
+@media (max-width: 440px) {
+  .portrait-frame {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 86px;
+    height: 107px;
+    flex: none;
+  }
+}
