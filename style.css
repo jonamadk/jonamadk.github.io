@@ -69,6 +69,7 @@
 .profile { align-items: stretch; }
 .portrait-frame { position: relative; flex: 0 0 184px; }
 .portrait-frame .portrait {
+  border: 3px solid var(--light);
   position: absolute;
   inset: 0;
   width: 100%;
