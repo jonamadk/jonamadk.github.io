@@ -67,7 +67,7 @@
 
 /* Match the portrait to the full height of the profile text. */
 .profile { align-items: stretch; }
-.portrait-frame { position: relative; flex: 0 0 184px; }
+.portrait-frame { position: relative; flex: 0 0 204px; }
 .portrait-frame .portrait {
   position: absolute;
   inset: 0;
@@ -75,15 +75,15 @@
   height: 100%;
 }
 @media (max-width: 700px) {
-  .portrait-frame { flex-basis: 132px; }
+  .portrait-frame { flex-basis: 145px; }
 }
 @media (max-width: 440px) {
   .portrait-frame {
     position: absolute;
     top: 42px;
     right: 0;
-    width: 86px;
-    height: 107px;
+    width: 100px;
+    height: 124px;
     flex: none;
   }
 }
