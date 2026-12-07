@@ -101,3 +101,16 @@
 .news-photo figcaption { margin-top: 5px; color: var(--muted); font-size: 14px; }
 
 .news-photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 332px; gap: 12px; }
+
+/* Independent, keyboard-accessible lists with room for four complete entries. */
+.scroll-panel {
+  max-height: var(--scroll-height, none);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--light);
+  padding-right: 14px;
+}
+.scroll-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media print { .scroll-panel { max-height: none; overflow: visible; padding-right: 0; } }

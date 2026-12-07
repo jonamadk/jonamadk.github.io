@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://manojadhikary.com.np/assets/profile.png?v=20261201-111806">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261207-cday-gallery">
-  <script src="portfolio.js?v=20261124-publication-filters" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261207-scroll-sections">
+  <script src="portfolio.js?v=20261207-scroll-sections" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#bio">Skip to content</a>
@@ -52,6 +52,7 @@
 
       <section id="news" aria-labelledby="news-title">
         <h2 id="news-title">Recent news</h2>
+        <div class="scroll-panel" data-scroll-items=".news-list > div" role="region" aria-label="Recent news — scroll for older updates" tabindex="0">
         <dl class="news-list">
           <div><dt>Dec 2026</dt><dd>
             <strong>2nd Position:</strong> My poster, <strong><a href="https://digitalcommons.kennesaw.edu/cgi/viewcontent.cgi?article=1833&amp;context=cday">“ED-OS: Urgency Stage-Aware Scheduling of AI Tutor Agents on Low-Resource Local LLM Inference”</a></strong>, won <strong>second place in PhD Research</strong> at C-Day Fall ’26, competing against 26 other amazing work.
@@ -79,11 +80,12 @@
           <div><dt>2026</dt><dd>Our paper <a href="https://doi.org/10.1109/SmartNets69662.2026.11604988">PALM</a>, on a dataset construction pipeline for language and speech studies, appeared at SmartNets.</dd></div>
           <div><dt>2025</dt><dd>Received an ETSU Small Grant in Support of an Impactful Capstone for educational question answering.</dd></div>
         </dl>
+        </div>
       </section>
 
       <section id="publications" aria-labelledby="publications-title">
-        <div class="section-heading"><h2 id="publications-title">Publications</h2><div class="publication-filters" aria-label="Filter publications" hidden><button type="button" data-filter="selected" aria-pressed="true">Selected</button><button type="button" data-filter="all" aria-pressed="false">All</button></div></div>
-        <div class="publication-list">
+        <div class="section-heading"><h2 id="publications-title">Publications</h2><div class="publication-filters" aria-label="Filter publications" hidden><button type="button" data-filter="selected" aria-pressed="false">Selected</button><button type="button" data-filter="all" aria-pressed="true">All</button></div></div>
+        <div class="publication-list scroll-panel" data-scroll-items=".publication" role="region" aria-label="Publications — scroll for more papers" tabindex="0">
           <article class="publication" data-selected="true">
             <div class="publication-year">2026</div>
             <div><h3>PALM: Phoneme-Level Prosody and Lexical Feature Augmented Dataset Construction Pipeline for Language and Speech Studies</h3><p class="authors"><strong>M. Adhikari</strong>, M. Prajapati, P. Adhikari, and S. Shaik</p><p class="venue">International Conference on Smart Applications, Communications and Networking (SmartNets), 2026</p><a class="paper-link" href="https://ieeexplore.ieee.org/abstract/document/11604988">Paper</a></div>
