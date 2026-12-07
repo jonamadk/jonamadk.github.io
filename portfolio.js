@@ -1,41 +1,30 @@
 'use strict';
 
-// Size each scroll region to its first four visible entries, including variable-height news.
-const scrollPanels = [...document.querySelectorAll('.scroll-panel')];
-function updateScrollPanel(panel) {
-  const items = [...panel.querySelectorAll(panel.dataset.scrollItems)].filter(item => !item.hidden);
-  if (items.length <= 4) {
-    panel.style.setProperty('--scroll-height', 'none');
-    return;
-  }
-  const panelTop = panel.getBoundingClientRect().top;
-  const fourthBottom = items[3].getBoundingClientRect().bottom;
-  const height = Math.ceil(fourthBottom - panelTop + panel.scrollTop);
-  panel.style.setProperty('--scroll-height', `${height}px`);
+// Without JavaScript, all entries remain available and expansion controls stay hidden.
+const expandableLists = [...document.querySelectorAll('.expandable-list')];
+function updateExpandedList(list) {
+  const items = [...list.querySelectorAll(list.dataset.items)];
+  const matches = items.filter(item => item.dataset.filtered !== 'true');
+  const limit = Number(list.dataset.limit);
+  const expanded = list.dataset.expanded === 'true';
+  const visible = new Set(expanded ? matches : matches.slice(0, limit));
+  for (const item of items) item.hidden = !visible.has(item);
+  const button = document.querySelector(`.show-more[aria-controls="${list.id}"]`);
+  button.hidden = matches.length <= limit;
+  button.setAttribute('aria-expanded', String(expanded));
+  button.textContent = expanded ? 'See less' : 'See more';
+  return visible.size;
 }
-let panelUpdatePending = false;
-function queuePanelUpdate() {
-  if (panelUpdatePending) return;
-  panelUpdatePending = true;
-  requestAnimationFrame(() => {
-    panelUpdatePending = false;
-    scrollPanels.forEach(updateScrollPanel);
+for (const list of expandableLists) {
+  list.dataset.expanded = 'false';
+  const button = document.querySelector(`.show-more[aria-controls="${list.id}"]`);
+  button.addEventListener('click', () => {
+    list.dataset.expanded = String(list.dataset.expanded !== 'true');
+    updateExpandedList(list);
   });
+  updateExpandedList(list);
 }
-if ('ResizeObserver' in window) {
-  const panelObserver = new ResizeObserver(queuePanelUpdate);
-  for (const panel of scrollPanels) {
-    for (const item of panel.querySelectorAll(panel.dataset.scrollItems)) panelObserver.observe(item);
-  }
-}
-window.addEventListener('resize', queuePanelUpdate);
-for (const panel of scrollPanels) {
-  for (const img of panel.querySelectorAll('img')) img.addEventListener('load', queuePanelUpdate);
-}
-if (document.fonts) document.fonts.ready.then(queuePanelUpdate);
-queuePanelUpdate();
 
-// All publications remain available when JavaScript is disabled.
 const filters = document.querySelector('.publication-filters');
 const publications = [...document.querySelectorAll('.publication')];
 const status = document.querySelector('.filter-status');
@@ -44,15 +33,17 @@ if (filters && publications.length) {
   function filterPublications(selection, announce = false) {
     let count = 0;
     for (const paper of publications) {
-      paper.hidden = selection === 'selected' && paper.dataset.selected !== 'true';
-      if (!paper.hidden) count++;
+      const filtered = selection === 'selected' && paper.dataset.selected !== 'true';
+      paper.dataset.filtered = String(filtered);
+      if (!filtered) count++;
     }
     for (const button of filters.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === selection));
     }
-    document.querySelector('.publication-list').scrollTop = 0;
-    queuePanelUpdate();
-    if (announce && status) status.textContent = `Showing ${count} ${selection === 'all' ? '' : 'selected '}publications.`;
+    const list = document.getElementById('publication-list');
+    list.dataset.expanded = 'false';
+    const shown = updateExpandedList(list);
+    if (announce && status) status.textContent = `Showing ${shown} of ${count} ${selection === 'selected' ? 'selected ' : ''}publications.`;
   }
   filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-filter]');

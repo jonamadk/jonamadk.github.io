@@ -102,15 +102,19 @@
 
 .news-photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 332px; gap: 12px; }
 
-/* Independent, keyboard-accessible lists with room for four complete entries. */
-.scroll-panel {
-  max-height: var(--scroll-height, none);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) var(--light);
-  padding-right: 14px;
+.show-more {
+  margin-top: 12px;
+  padding: 7px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
 }
-.scroll-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-@media print { .scroll-panel { max-height: none; overflow: visible; padding-right: 0; } }
+.show-more:hover { background: var(--light); }
+@media print {
+  .show-more { display: none; }
+  .expandable-list > .news-list > div[hidden] { display: grid !important; }
+}
